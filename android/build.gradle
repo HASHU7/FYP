@@ -1,0 +1,35 @@
+buildscript {
+    ext.kotlin_version = '2.0.0' // Keep this line as is if you need Kotlin 2.0.0
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // THIS IS THE IMPORTANT LINE TO UPDATE!
+        // For compileSdk 35, you need AGP 8.1.0 or higher.
+        // I'll use 8.3.0 here, which is compatible.
+        classpath 'com.android.tools.build:gradle:8.3.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // Add the Google Services plugin for Firebase if it's not already there
+        classpath 'com.google.gms:google-services:4.4.1' // Check for the latest version on Firebase docs
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
